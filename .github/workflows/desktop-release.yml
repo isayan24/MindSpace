@@ -26,19 +26,23 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+      - name: Install desktop dependencies
+        run: pnpm install --filter @mindspace/desktop... --frozen-lockfile
 
       - name: Type check
+        working-directory: apps/desktop
         run: pnpm run check-types
 
       - name: Build desktop bundle
+        working-directory: apps/desktop
         run: pnpm run build
 
       - name: Rebuild native modules for Electron
+        working-directory: apps/desktop
         run: pnpm run rebuild
 
       - name: Package Windows NSIS installer
+        working-directory: apps/desktop
         run: pnpm exec electron-builder --win nsis --publish never
 
       - name: Upload Windows artifact
@@ -46,8 +50,8 @@ jobs:
         with:
           name: windows-installer
           path: |
-            release/*.exe
-            release/*.exe.blockmap
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.exe.blockmap
           if-no-files-found: error
 
   build-linux:
@@ -66,22 +70,26 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+      - name: Install desktop dependencies
+        run: pnpm install --filter @mindspace/desktop... --frozen-lockfile
 
       - name: Type check
+        working-directory: apps/desktop
         run: pnpm run check-types
 
       - name: Build desktop bundle
+        working-directory: apps/desktop
         run: pnpm run build
 
       - name: Rebuild native modules for Electron
+        working-directory: apps/desktop
         run: pnpm run rebuild
 
       - name: Install Linux packaging tools (bsdtar for pacman)
         run: sudo apt-get update && sudo apt-get install -y libarchive-tools
 
       - name: Package Linux AppImage and pacman
+        working-directory: apps/desktop
         run: pnpm exec electron-builder --linux AppImage pacman --publish never
 
       - name: Upload Linux artifacts
@@ -89,8 +97,8 @@ jobs:
         with:
           name: linux-packages
           path: |
-            release/*.AppImage
-            release/*.pacman
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.pacman
           if-no-files-found: error
 
   release:

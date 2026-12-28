@@ -168,7 +168,7 @@ describe('Design System & Theme Registry', () => {
     });
     expect(zineDark.designSystem).toBe('zine');
     expect(zineDark.mode).toBe('dark');
-    expect(zineDark.grain).toBe(true);
+    expect(zineDark.grain).toBe(false);
 
     const zineLight = normalizeThemeState({
       designSystem: 'zine',

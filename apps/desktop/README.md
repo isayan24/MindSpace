@@ -2,7 +2,7 @@
 
 The desktop client for [MindSpace](https://mindspace.syan.space/), built with Electron for **Windows** and **Linux** (macOS coming soon).
 
-MindSpace Desktop wraps the MindSpace web application (`https://mind.syan.space`) inside a native desktop shell that adds an offline-first SQLite store, background account sync (`https://mind-api.syan.space`), local media caching, and an embedded multi-tab research browser tied to your workspaces and folders.
+MindSpace Desktop wraps the MindSpace web application (`https://app.usemind.space`) inside a native desktop shell that adds an offline-first SQLite store, background account sync (`https://mind-api.syan.space`), local media caching, and an embedded multi-tab research browser tied to your workspaces and folders.
 
 ## Download
 
@@ -61,7 +61,7 @@ pnpm start
 
 When running in development (unpackaged), the app reads optional environment variables:
 
-- `MINDSPACE_APP_URL`: Frontend URL to load (defaults to `http://localhost:3000`; packaged builds default to `https://mind.syan.space`).
+- `MINDSPACE_APP_URL`: Frontend URL to load (defaults to `http://localhost:3000`; packaged builds default to `https://app.usemind.space`).
 - `MINDSPACE_API_URL`: Backend API URL (defaults to `http://localhost:4000`; packaged builds default to `https://mind-api.syan.space`).
 
 ### Packaging
@@ -86,7 +86,7 @@ Free code signing is intended to be provided by [SignPath.io](https://about.sign
 ### Privacy & Build Integrity
 
 - Release binaries are compiled directly from this public repository on GitHub-hosted CI runners with no local prebuilt native binaries committed.
-- MindSpace Desktop connects to `https://mind.syan.space` and `https://mind-api.syan.space` solely for account authentication, workspace syncing, and user-initiated browsing. It does not transfer personal information to unrelated third parties, collect advertising telemetry, or include malicious software.
+- MindSpace Desktop connects to `https://app.usemind.space` and `https://mind-api.syan.space` solely for account authentication, workspace syncing, and user-initiated browsing. It does not transfer personal information to unrelated third parties, collect advertising telemetry, or include malicious software.
 
 ## License
 

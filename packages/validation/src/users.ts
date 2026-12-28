@@ -23,7 +23,7 @@ export const UserPreferencesSchema = z.object({
   gradientId: z.string().trim().min(1).max(64).default('arc-neon'),
   customGradient: CustomGradientSchema.optional().nullable(),
   tint: AtmosphereTintSchema.default('off'),
-  grain: z.boolean().default(true),
+  grain: z.boolean().default(false),
 });
 
 export const UpdateUserPreferencesSchema = UserPreferencesSchema.partial();

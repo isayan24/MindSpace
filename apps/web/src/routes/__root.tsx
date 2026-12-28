@@ -10,7 +10,7 @@ const THEME_INIT_SCRIPT = `(function(){try{
   var ds=getLS('mindspace:design_system','secondbrain:design_system')||'zine';
   root.setAttribute('data-design-system',ds);
   var sm=window.localStorage.getItem('theme');
-  var mode=(sm==='light'||sm==='dark'||sm==='auto')?sm:(ds==='zine'?'light':'dark');
+  var mode=(sm==='light'||sm==='dark'||sm==='auto')?sm:'dark';
   var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
   var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;
   var isDark=resolved==='dark';
@@ -21,7 +21,7 @@ const THEME_INIT_SCRIPT = `(function(){try{
   if(!isDark) document.getElementById('mindspace-favicon').href='/mindspace-logo-light.svg';
 
   var sg=getLS('mindspace:theme_grain','secondbrain:theme_grain');
-  if(sg===null||sg==='true'){root.setAttribute('data-grain','true')}else{root.removeAttribute('data-grain')}
+  if(sg==='true'){root.setAttribute('data-grain','true')}else{root.removeAttribute('data-grain')}
 
   if(ds==='folio'||ds==='jelly'||ds==='zine'){return}
 

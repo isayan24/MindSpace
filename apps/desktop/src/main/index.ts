@@ -66,7 +66,7 @@ const mediaManager = new MediaManager(dbManager);
 const browserManager = new DesktopBrowserManager(() => mainWindow, dbManager, mediaManager);
 let syncWorker: SyncWorker | null = null;
 
-const DEFAULT_APP_URL = 'https://mind.syan.space';
+const DEFAULT_APP_URL = 'https://app.usemind.space';
 const DEFAULT_API_URL = 'https://mind-api.syan.space';
 
 const TARGET_APP_URL =

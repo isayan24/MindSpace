@@ -50,7 +50,7 @@ export const DESIGN_SYSTEMS: DesignSystemDefinition[] = [
       accentId: 'editorial-terracotta',
       gradientId: 'arc-neon',
       tint: 'off',
-      grain: true,
+      grain: false,
     },
   },
   {
@@ -82,12 +82,12 @@ export const DESIGN_SYSTEMS: DesignSystemDefinition[] = [
       ],
     },
     defaults: {
-      mode: 'light',
+      mode: 'dark',
       paletteType: 'solid',
       accentId: 'zen-emerald',
       gradientId: 'northern-lights',
       tint: 'off',
-      grain: true,
+      grain: false,
     },
   },
   {
@@ -121,7 +121,7 @@ export const DESIGN_SYSTEMS: DesignSystemDefinition[] = [
       ],
     },
     defaults: {
-      mode: 'light',
+      mode: 'dark',
       paletteType: 'solid',
       accentId: 'linear-blue',
       gradientId: 'arc-neon',
@@ -160,12 +160,12 @@ export const DESIGN_SYSTEMS: DesignSystemDefinition[] = [
       ],
     },
     defaults: {
-      mode: 'light',
+      mode: 'dark',
       paletteType: 'solid',
       accentId: 'editorial-terracotta',
       gradientId: 'arc-neon',
       tint: 'off',
-      grain: true,
+      grain: false,
     },
   },
 ];
@@ -347,12 +347,12 @@ export interface ThemeState {
 
 export const DEFAULT_THEME_STATE: ThemeState = {
   designSystem: 'zine',
-  mode: 'light',
+  mode: 'dark',
   paletteType: 'solid',
   accentId: 'editorial-terracotta',
   gradientId: 'arc-neon',
   tint: 'off',
-  grain: true,
+  grain: false,
 };
 
 // ----------------------------------------------------------------------------
