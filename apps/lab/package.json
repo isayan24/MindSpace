@@ -1,0 +1,47 @@
+{
+  "name": "@mindspace/admin",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --port 4040",
+    "generate-routes": "tsr generate",
+    "build": "vite build",
+    "start": "node .output/server/index.mjs",
+    "preview": "vite preview --port 4040",
+    "check-types": "tsc --noEmit",
+    "lint": "echo 'No lint specified for admin'"
+  },
+  "dependencies": {
+    "@mindspace/shared": "workspace:*",
+    "@mindspace/validation": "workspace:*",
+    "@tailwindcss/vite": "^4.1.18",
+    "@tanstack/react-query": "^5.67.2",
+    "@tanstack/react-router": "latest",
+    "@tanstack/react-start": "latest",
+    "@tanstack/react-table": "^8.21.2",
+    "better-auth": "^1.7.6",
+    "clsx": "^2.1.1",
+    "ky": "^2.1.0",
+    "lucide-react": "^1.49.0",
+    "nitro": "^3.0.260903-beta",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^2.15.1",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@mindspace/tsconfig": "workspace:*",
+    "@tanstack/router-cli": "^1.132.0",
+    "@types/node": "^22.13.9",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "typescript": "^5.8.2",
+    "vite": "^8.0.0"
+  }
+}

@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * MindSpace Admin — Clerk Dashboard Design System Tokens
+ * Full reference: docs/admin-panel/08_DESIGN_SYSTEM_TOKENS.md
+ */
+
+:root {
+  /* Default: Light Mode Tokens */
+  color-scheme: light;
+
+  /* Brand & Accent */
+  --ms-primary: #6C47FF;
+  --ms-primary-hover: #5B38EE;
+  --ms-primary-active: #4E2ED6;
+  --ms-primary-subtle: rgba(108, 71, 255, 0.10);
+  --ms-primary-foreground: #FFFFFF;
+  --ms-accent-sky: #3AD4FD;
+
+  /* Neutral Surfaces */
+  --ms-bg-canvas: #F9FAFB;
+  --ms-bg-shell: #F3F4F6;
+  --ms-bg-surface: #FFFFFF;
+  --ms-bg-elevated: #FFFFFF;
+  --ms-bg-input: #FFFFFF;
+  --ms-bg-hover: #F3F4F6;
+  --ms-bg-active: #E5E7EB;
+
+  /* Borders & Focus */
+  --ms-border-subtle: #F3F4F6;
+  --ms-border-default: #E5E7EB;
+  --ms-border-strong: #D1D5DB;
+  --ms-ring-focus: rgba(108, 71, 255, 0.35);
+
+  /* Typography Colors */
+  --ms-text-primary: #111827;
+  --ms-text-secondary: #4B5563;
+  --ms-text-muted: #6B7280;
+  --ms-text-disabled: #9CA3AF;
+
+  /* Semantic Status */
+  --ms-success: #16A34A;
+  --ms-success-bg: rgba(22, 163, 74, 0.10);
+  --ms-success-text: #15803D;
+
+  --ms-warning: #D97706;
+  --ms-warning-bg: rgba(217, 119, 6, 0.10);
+  --ms-warning-text: #B45309;
+
+  --ms-danger: #DC2626;
+  --ms-danger-bg: rgba(220, 38, 38, 0.10);
+  --ms-danger-text: #B91C1C;
+
+  --ms-info: #2563EB;
+  --ms-info-bg: rgba(37, 99, 235, 0.10);
+  --ms-info-text: #1D4ED8;
+
+  /* Spacing Scale (4px / 8px grid) */
+  --ms-space-1: 4px;
+  --ms-space-2: 8px;
+  --ms-space-3: 12px;
+  --ms-space-4: 16px;
+  --ms-space-5: 20px;
+  --ms-space-6: 24px;
+  --ms-space-8: 32px;
+  --ms-space-12: 48px;
+
+  /* Border Radius */
+  --ms-radius-xs: 4px;
+  --ms-radius-sm: 6px;
+  --ms-radius-md: 8px;
+  --ms-radius-lg: 12px;
+  --ms-radius-xl: 14px;
+  --ms-radius-full: 9999px;
+
+  /* Elevation / Shadows */
+  --ms-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ms-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --ms-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.14);
+
+  /* Layout Dimensions */
+  --ms-sidebar-width: 248px;
+  --ms-topbar-height: 56px;
+
+  /* Font Stacks */
+  --ms-font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ms-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Dark Mode (Default for MindSpace Admin) */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ms-primary: #6C47FF;
+  --ms-primary-hover: #7C55FF;
+  --ms-primary-active: #5B38EE;
+  --ms-primary-subtle: rgba(108, 71, 255, 0.16);
+  --ms-primary-foreground: #FFFFFF;
+
+  --ms-bg-canvas: #0A0A0C;
+  --ms-bg-shell: #0F0F12;
+  --ms-bg-surface: #131316;
+  --ms-bg-elevated: #212126;
+  --ms-bg-input: #2F3037;
+  --ms-bg-hover: #1C1C21;
+  --ms-bg-active: #26272E;
+
+  --ms-border-subtle: #1E1F24;
+  --ms-border-default: #2F3037;
+  --ms-border-strong: #3F414A;
+  --ms-ring-focus: rgba(108, 71, 255, 0.45);
+
+  --ms-text-primary: #EDEDEF;
+  --ms-text-secondary: #9CA3AF;
+  --ms-text-muted: #71717A;
+  --ms-text-disabled: #52525B;
+
+  --ms-success: #22C55E;
+  --ms-success-bg: rgba(34, 197, 94, 0.14);
+  --ms-success-text: #4ADE80;
+
+  --ms-warning: #F59E0B;
+  --ms-warning-bg: rgba(245, 158, 11, 0.14);
+  --ms-warning-text: #FBBF24;
+
+  --ms-danger: #EF4444;
+  --ms-danger-bg: rgba(239, 68, 68, 0.14);
+  --ms-danger-text: #F87171;
+
+  --ms-info: #3B82F6;
+  --ms-info-bg: rgba(59, 130, 246, 0.14);
+  --ms-info-text: #60A5FA;
+
+  --ms-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ms-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.50);
+  --ms-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+/* Tailwind v4 semantic theme mapping */
+@theme inline {
+  --color-primary: var(--ms-primary);
+  --color-primary-hover: var(--ms-primary-hover);
+  --color-canvas: var(--ms-bg-canvas);
+  --color-shell: var(--ms-bg-shell);
+  --color-surface: var(--ms-bg-surface);
+  --color-elevated: var(--ms-bg-elevated);
+  --color-input: var(--ms-bg-input);
+  --color-border-default: var(--ms-border-default);
+  --color-border-subtle: var(--ms-border-subtle);
+  --color-text-primary: var(--ms-text-primary);
+  --color-text-secondary: var(--ms-text-secondary);
+  --color-text-muted: var(--ms-text-muted);
+  --color-success: var(--ms-success);
+  --color-warning: var(--ms-warning);
+  --color-danger: var(--ms-danger);
+  --color-info: var(--ms-info);
+
+  --radius-sm: var(--ms-radius-sm);
+  --radius-md: var(--ms-radius-md);
+  --radius-lg: var(--ms-radius-lg);
+  --radius-xl: var(--ms-radius-xl);
+
+  --font-sans: var(--ms-font-sans);
+  --font-mono: var(--ms-font-mono);
+}
+
+body {
+  background-color: var(--ms-bg-canvas);
+  color: var(--ms-text-primary);
+  font-family: var(--ms-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

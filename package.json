@@ -1,0 +1,46 @@
+{
+  "name": "mindspace",
+  "private": true,
+  "packageManager": "pnpm@10.27.0",
+  "scripts": {
+    "dev": "turbo run dev --filter='!@mindspace/landing' --filter='!@mindspace/desktop' --filter='!@mindspace/admin'",
+    "admin:dev": "pnpm --filter @mindspace/admin dev",
+    "admin:build": "pnpm --filter @mindspace/admin build",
+    "dev:desktop": "pnpm --filter @mindspace/desktop dev",
+    "desktop:dev": "pnpm --filter @mindspace/desktop dev",
+    "desktop:build": "pnpm --filter @mindspace/desktop build",
+    "desktop:package:linux": "pnpm --filter @mindspace/desktop package:linux",
+    "desktop:package:win": "pnpm --filter @mindspace/desktop package:win",
+    "web:dev": "pnpm --filter @mindspace/web dev",
+    "web:build": "pnpm --filter @mindspace/web build",
+    "landing:dev": "pnpm --filter @mindspace/landing dev",
+    "landing:build": "pnpm --filter @mindspace/landing build",
+    "build": "turbo run build",
+    "build:web": "turbo run build --filter=@mindspace/web...",
+    "check-types": "turbo run check-types",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "prettier": "^3.5.3",
+    "turbo": "^2.4.4",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "electron",
+      "esbuild",
+      "lightningcss",
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma"
+    ]
+  }
+}

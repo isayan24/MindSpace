@@ -1,0 +1,11 @@
+node_modules
+.git
+.turbo
+dist
+out
+.env
+.env.*
+*.local
+README.md
+docs
+design

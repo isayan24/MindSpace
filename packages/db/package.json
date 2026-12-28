@@ -1,0 +1,30 @@
+{
+  "name": "@mindspace/db",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "prisma": "prisma",
+    "db:generate": "prisma generate",
+    "db:validate": "prisma validate",
+    "check-types": "tsc --noEmit",
+    "lint": "echo 'No lint specified for db'"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  },
+  "devDependencies": {
+    "@mindspace/tsconfig": "workspace:*",
+    "prisma": "^6.19.3",
+    "typescript": "^5.8.2"
+  }
+}

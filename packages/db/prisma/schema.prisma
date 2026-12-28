@@ -1,0 +1,362 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum NodeType {
+  MANUAL
+  SOURCE_GROUP
+}
+
+enum ResourceType {
+  URL
+  TEXT
+  IMAGE
+  VIDEO
+  FILE
+  CANVAS
+}
+
+enum UserRole {
+  user
+  viewer
+  support
+  admin
+  super_admin
+}
+
+enum UserRestriction {
+  READ_ONLY
+  NO_UPLOADS
+  NO_SYNC
+  NO_URL_SCRAPE
+}
+
+model User {
+  id                String            @id @default(uuid())
+  email             String            @unique
+  username          String?           @unique
+  displayUsername   String?
+  name              String
+  emailVerified     Boolean           @default(false)
+  image             String?
+  preferences       Json?
+  role              UserRole          @default(user)
+  banned            Boolean           @default(false)
+  banReason         String?           @db.Text
+  banExpires        DateTime?
+  restrictions      UserRestriction[] @default([])
+  restrictionReason String?           @db.Text
+  restrictedAt      DateTime?
+  storageQuotaBytes BigInt?
+  storageUsedBytes  BigInt            @default(0)
+  workspaceLimit    Int?
+  twoFactorEnabled  Boolean           @default(false)
+  lastActiveAt      DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  workspaces            Workspace[]
+  nodes                 Node[]
+  resources             Resource[]
+  objects               Object[]
+  sessions              Session[]
+  accounts              Account[]
+  annotations           Annotation[]
+  scratchpads           Scratchpad[]
+  twoFactors            TwoFactor[]
+  adminAuditLogsActed   AdminAuditLog[] @relation("AdminAuditActor")
+  adminAuditLogsTarget  AdminAuditLog[] @relation("AdminAuditTarget")
+  systemSettingsUpdated SystemSetting[]
+
+  @@index([role])
+  @@index([banned])
+  @@index([banned, banExpires])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model Session {
+  id             String    @id @default(uuid())
+  userId         String
+  token          String    @unique
+  expiresAt      DateTime
+  ipAddress      String?
+  userAgent      String?
+  impersonatedBy String?
+  revokedAt      DateTime?
+  lastVerifiedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([revokedAt, expiresAt])
+  @@index([updatedAt])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id @default(uuid())
+  userId                String
+  accountId             String
+  providerId            String
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id @default(uuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+model Workspace {
+  id        String     @id @default(uuid())
+  userId    String
+  name      String
+  slug      String
+  icon      String?
+  color     String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nodes      Node[]
+  resources  Resource[]
+  scratchpad Scratchpad?
+
+  @@unique([userId, slug])
+  @@index([userId])
+  @@index([userId, updatedAt])
+  @@map("workspaces")
+}
+
+model Node {
+  id             String      @id @default(uuid())
+  userId         String
+  workspaceId    String
+  parentNodeId   String?
+  name           String
+  icon           String?
+  color          String?
+  nodeType       NodeType    @default(MANUAL)
+  sourceGroupKey String?
+  sortOrder      Decimal     @default(0) @db.Decimal(16, 8)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace      Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  parent         Node?       @relation("NodeToNode", fields: [parentNodeId], references: [id], onDelete: Cascade)
+  children       Node[]      @relation("NodeToNode")
+  resources      Resource[]
+
+  @@index([userId])
+  @@index([userId, updatedAt])
+  @@index([workspaceId])
+  @@index([parentNodeId])
+  @@index([workspaceId, parentNodeId, sourceGroupKey])
+  @@map("nodes")
+}
+
+model Resource {
+  id           String       @id @default(uuid())
+  userId       String
+  workspaceId  String?
+  parentNodeId String?
+  type         ResourceType
+  title        String
+  description  String?      @db.Text
+  url          String?      @db.Text
+  textContent  String?      @db.Text
+  objectId     String?
+  domain       String?
+  mimeType     String?
+  metadata     Json         @default("{}")
+  sortOrder    Decimal      @default(0) @db.Decimal(16, 8)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace    Workspace?   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  parentNode   Node?        @relation(fields: [parentNodeId], references: [id], onDelete: Cascade)
+  object       Object?      @relation(fields: [objectId], references: [id], onDelete: SetNull)
+  annotations  Annotation[]
+
+  @@index([userId])
+  @@index([userId, updatedAt])
+  @@index([workspaceId])
+  @@index([parentNodeId])
+  @@index([objectId])
+  @@index([userId, workspaceId, parentNodeId])
+  @@index([type])
+  @@index([domain])
+  @@index([createdAt])
+  @@map("resources")
+}
+
+model Object {
+  id               String     @id @default(uuid())
+  userId           String
+  storageProvider  String     @default("s3")
+  bucket           String
+  objectKey        String     @unique
+  originalFilename String
+  mimeType         String
+  sizeBytes        BigInt
+  checksum         String?
+  createdAt        DateTime   @default(now())
+
+  user             User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resources        Resource[]
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("objects")
+}
+
+model SyncOperation {
+  opId      String   @id
+  userId    String
+  status    String   @default("APPLIED")
+  appliedAt DateTime @default(now())
+
+  @@index([userId, appliedAt])
+  @@map("sync_operations")
+}
+
+model SyncTombstone {
+  id         String   @id @default(uuid())
+  userId     String
+  entityType String
+  entityId   String
+  deletedAt  DateTime @default(now())
+
+  @@unique([userId, entityType, entityId])
+  @@index([userId, deletedAt])
+  @@map("sync_tombstones")
+}
+
+model Annotation {
+  id          String    @id @default(uuid())
+  userId      String
+  resourceId  String?
+  url         String    @db.Text
+  exactText   String    @db.Text
+  prefixText  String?   @db.Text
+  suffixText  String?   @db.Text
+  domSelector String?   @db.Text
+  color       String    @default("yellow")
+  note        String?   @db.Text
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource    Resource? @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@index([userId, url])
+  @@index([userId, updatedAt])
+  @@index([userId, deletedAt])
+  @@index([resourceId])
+  @@map("annotations")
+}
+
+model Scratchpad {
+  id          String    @id @default(uuid())
+  workspaceId String    @unique
+  userId      String
+  elements    Json      @default("[]")
+  appState    Json      @default("{}")
+  files       Json      @default("{}")
+  version     Int       @default(1)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, updatedAt])
+  @@index([workspaceId])
+  @@map("scratchpads")
+}
+
+model TwoFactor {
+  id                      String    @id @default(uuid())
+  secret                  String    @db.Text
+  backupCodes             String    @db.Text
+  userId                  String
+  verified                Boolean   @default(true)
+  failedVerificationCount Int       @default(0)
+  lockedUntil             DateTime?
+
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([secret])
+  @@index([userId])
+  @@map("two_factors")
+}
+
+model AdminAuditLog {
+  id           String   @id @default(uuid())
+  actorId      String
+  actorRole    UserRole
+  action       String
+  targetType   String
+  targetId     String?
+  targetUserId String?
+  reason       String   @db.Text
+  beforeState  Json?
+  afterState   Json?
+  ipAddress    String?
+  userAgent    String?
+  requestId    String?
+  createdAt    DateTime @default(now())
+
+  actor        User     @relation("AdminAuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+  targetUser   User?    @relation("AdminAuditTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([targetType, targetId, createdAt])
+  @@index([action, createdAt])
+  @@map("admin_audit_logs")
+}
+
+model SystemSetting {
+  key         String   @id
+  value       Json
+  description String?
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+
+  updatedBy   User?    @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("system_settings")
+}

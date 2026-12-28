@@ -1,0 +1,148 @@
+/*
+ * Dynamic True-Color Excalidraw Theme Adapter:
+ * Keeps Excalidraw in `theme="light"` internally (disabling `invert(93%) hue-rotate(180deg)`
+ * and `IMAGE_INVERT_FILTER`) across ALL modes and Design Systems so pasted/dropped images
+ * preserve 100% original pixel colors, while dynamically binding Excalidraw's canvas chrome,
+ * islands, popups, borders, radii, typography, and accents to MindSpace's active CSS tokens.
+ */
+.excalidraw-themed .excalidraw,
+.excalidraw-truecolor-dark .excalidraw {
+  --theme-filter: none !important;
+  font-family: var(--theme-font-sans);
+
+  --button-destructive-bg-color: #ffe3e3;
+  --button-destructive-color: #c92a2a;
+  --button-gray-1: var(--surface-subtle);
+  --button-gray-2: var(--surface-hover);
+  --button-gray-3: var(--border);
+  --button-special-active-bg-color: var(--primary-soft);
+
+  --dialog-border-color: var(--border);
+  --dropdown-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="292.4" height="292.4" viewBox="0 0 292 292"><path fill="%236f6961" d="M287 197L159 69c-4-3-8-5-13-5s-9 2-13 5L5 197c-3 4-5 8-5 13s2 9 5 13c4 4 8 5 13 5h256c5 0 9-1 13-5s5-8 5-13-1-9-5-13z"/></svg>');
+  --focus-highlight-color: var(--primary-border, var(--primary));
+  --icon-fill-color: var(--text-primary);
+  --icon-green-fill-color: var(--image, #2b8a3e);
+  --default-bg-color: var(--whiteboard-canvas-bg, var(--background));
+
+  --input-bg-color: var(--surface-well);
+  --input-border-color: var(--border);
+  --input-hover-bg-color: var(--surface-hover);
+  --input-label-color: var(--text-secondary);
+
+  --island-bg-color: var(--surface);
+  --keybinding-color: var(--text-muted);
+  --link-color: var(--primary);
+  --overlay-bg-color: var(--scrim-modal);
+  --popup-bg-color: var(--surface);
+  --popup-secondary-bg-color: var(--surface-subtle);
+  --popup-text-color: var(--text-primary);
+  --popup-text-inverted-color: var(--on-primary);
+  --select-highlight-color: var(--primary);
+
+  --default-border-color: var(--border);
+  --list-border-color: var(--border);
+  --button-hover-bg: var(--surface-hover);
+  --button-active-bg: var(--primary-soft);
+  --button-active-border: var(--primary);
+  --sidebar-border-color: var(--border);
+  --sidebar-bg-color: var(--surface);
+  --text-primary-color: var(--text-primary);
+  --scrollbar-thumb: var(--border);
+  --scrollbar-thumb-hover: var(--text-muted);
+  --color-slider-track: var(--surface-subtle);
+  --color-slider-thumb: var(--primary);
+  --color-icon-white: var(--on-primary);
+
+  --color-primary: var(--primary);
+  --color-primary-darker: var(--primary-hover);
+  --color-primary-darkest: var(--primary-hover);
+  --color-primary-light: var(--primary-soft);
+  --color-primary-light-darker: var(--primary-border, var(--primary-soft));
+  --color-primary-hover: var(--primary-hover);
+  --color-selection: var(--primary);
+  --color-disabled: var(--text-muted);
+
+  --color-surface-high: var(--surface-subtle);
+  --color-surface-mid: var(--surface);
+  --color-surface-low: var(--surface-well);
+  --color-surface-lowest: var(--background);
+  --color-on-surface: var(--text-primary);
+  --color-brand-hover: var(--primary-hover);
+  --color-on-primary-container: var(--text-primary);
+  --color-surface-primary-container: var(--primary-soft);
+  --color-brand-active: var(--primary);
+  --color-border-outline: var(--text-muted);
+  --color-border-outline-variant: var(--border);
+
+  --border-radius-lg: var(--theme-radius-card);
+  --border-radius-md: var(--theme-radius-control);
+  --shadow-island: var(--theme-shadow-surface);
+  --sidebar-shadow: var(--theme-shadow-elevated);
+  --modal-shadow: var(--theme-shadow-elevated);
+  --library-dropdown-shadow: var(--theme-shadow-elevated);
+}
+
+.dark .excalidraw-themed .excalidraw,
+:root[data-theme="dark"] .excalidraw-themed .excalidraw,
+.excalidraw-truecolor-dark .excalidraw {
+  --button-destructive-bg-color: #3a1414;
+  --button-destructive-color: #f08a82;
+  --dropdown-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="292.4" height="292.4" viewBox="0 0 292 292"><path fill="%23a3a3a3" d="M287 197L159 69c-4-3-8-5-13-5s-9 2-13 5L5 197c-3 4-5 8-5 13s2 9 5 13c4 4 8 5 13 5h256c5 0 9-1 13-5s5-8 5-13-1-9-5-13z"/></svg>');
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .excalidraw-themed .excalidraw {
+    --button-destructive-bg-color: #3a1414;
+    --button-destructive-color: #f08a82;
+    --dropdown-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="292.4" height="292.4" viewBox="0 0 292 292"><path fill="%23a3a3a3" d="M287 197L159 69c-4-3-8-5-13-5s-9 2-13 5L5 197c-3 4-5 8-5 13s2 9 5 13c4 4 8 5 13 5h256c5 0 9-1 13-5s5-8 5-13-1-9-5-13z"/></svg>');
+  }
+}
+
+.excalidraw-themed .excalidraw .Island,
+.excalidraw-truecolor-dark .excalidraw .Island {
+  background-color: var(--island-bg-color) !important;
+  border-radius: var(--theme-radius-card) !important;
+  box-shadow: var(--theme-shadow-surface) !important;
+  border: var(--theme-border-width, 1px) solid var(--border) !important;
+}
+
+.excalidraw-themed .excalidraw .ToolIcon_type_button,
+.excalidraw-themed .excalidraw .ToolIcon__icon,
+.excalidraw-themed .excalidraw .dropdown-menu-container,
+.excalidraw-themed .excalidraw .dropdown-menu-item,
+.excalidraw-themed .excalidraw .excalidraw-button {
+  border-radius: var(--theme-radius-control);
+}
+
+.excalidraw-themed .excalidraw .ToolIcon_type_radio:checked + .ToolIcon__icon,
+.excalidraw-themed .excalidraw .ToolIcon_type_checkbox:checked + .ToolIcon__icon,
+.excalidraw-themed .excalidraw .ToolIcon__icon[aria-checked="true"] {
+  background-color: var(--button-active-bg);
+  color: var(--color-on-primary-container);
+}
+
+:root[data-design-system="folio"] .excalidraw-themed .excalidraw .ToolIcon_type_radio:checked + .ToolIcon__icon,
+:root[data-design-system="folio"] .excalidraw-themed .excalidraw .ToolIcon_type_checkbox:checked + .ToolIcon__icon,
+:root[data-design-system="folio"] .excalidraw-themed .excalidraw .ToolIcon__icon[aria-checked="true"] {
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+:root[data-design-system="jelly"] .excalidraw-themed .excalidraw .ToolIcon_type_radio:checked + .ToolIcon__icon,
+:root[data-design-system="jelly"] .excalidraw-themed .excalidraw .ToolIcon_type_checkbox:checked + .ToolIcon__icon,
+:root[data-design-system="jelly"] .excalidraw-themed .excalidraw .ToolIcon__icon[aria-checked="true"] {
+  background-color: var(--jelly-yellow);
+  color: #111111;
+  border: 2px solid var(--border);
+  box-shadow: var(--jelly-sh-sm);
+}
+
+.excalidraw-themed .excalidraw .color-picker__button,
+.excalidraw-themed .excalidraw .color-picker__button:hover::after,
+.excalidraw-themed .excalidraw .color-picker__button.active .color-picker__button-outline,
+.excalidraw-themed .excalidraw .excalidraw-eye-dropper-preview,
+.excalidraw-truecolor-dark .excalidraw .color-picker__button,
+.excalidraw-truecolor-dark .excalidraw .color-picker__button:hover::after,
+.excalidraw-truecolor-dark .excalidraw .color-picker__button.active .color-picker__button-outline,
+.excalidraw-truecolor-dark .excalidraw .excalidraw-eye-dropper-preview {
+  filter: none !important;
+}

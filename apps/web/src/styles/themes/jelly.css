@@ -1,0 +1,421 @@
+/* ============================================================================
+   Jelly Design System — Tactile Neo-Brutalist Ink & Paper
+   Matched 1:1 from jellykit.site (Light & Dark)
+   ============================================================================ */
+
+:root[data-design-system="jelly"] {
+  color-scheme: light;
+
+  /* Structural & Typography Tokens */
+  --theme-font-display: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --theme-font-sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --theme-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --theme-heading-weight: 900;
+  --theme-heading-tracking: -0.035em;
+
+  --theme-border-width: 2px;
+  --theme-focus-width: 3px;
+
+  --theme-radius-badge: 3px;
+  --theme-radius-control: 6px;
+  --theme-radius-input: 6px;
+  --theme-radius-card: 10px;
+  --theme-radius-modal: 10px;
+  --theme-radius-pill: 9999px;
+
+  --theme-space-panel: 1.5rem;
+  --theme-space-card: 1rem;
+
+  /* Native Jelly Palette (Light Mode) */
+  --jelly-paper: #f4f0e8;
+  --jelly-paper-2: #ece6da;
+  --jelly-surface: #fffdf8;
+  --jelly-surface-2: #e9e3d6;
+  --jelly-field: #fffefb;
+  --jelly-ink: #111111;
+  --jelly-ink-rgb: 17 17 17;
+  --jelly-ink-2: #3d3a34;
+  --jelly-ink-3: #5f5b52;
+  --jelly-ink-4: #9a958a;
+  --jelly-line-soft: rgba(17, 17, 17, 0.14);
+  --jelly-line-mid: rgba(17, 17, 17, 0.32);
+  --jelly-hover: rgba(17, 17, 17, 0.055);
+  --jelly-active: rgba(17, 17, 17, 0.1);
+  --jelly-shadow-color: #111111;
+
+  /* Brand & Category Accents */
+  --jelly-blue: #4d6fff;
+  --jelly-coral: #ff6b5e;
+  --jelly-acid: #b8f34a;
+  --jelly-lavender: #b8a7ff;
+  --jelly-yellow: #ffd84d;
+  --jelly-pink: #ff8fc7;
+  --jelly-mint: #5ce1a3;
+  --jelly-orange: #ff9f43;
+  --jelly-cyan: #46d4e6;
+  --jelly-magenta: #e35bff;
+
+  --jelly-sh-sm: 2px 2px 0 var(--jelly-shadow-color);
+  --jelly-sh: 4px 4px 0 var(--jelly-shadow-color);
+  --jelly-sh-lg: 6px 6px 0 var(--jelly-shadow-color);
+
+  --theme-shadow-surface: var(--jelly-sh-sm);
+  --theme-shadow-elevated: var(--jelly-sh-lg);
+
+  /* Mapped MindSpace Semantic Tokens */
+  --background: var(--jelly-paper);
+  --surface-well: var(--jelly-paper-2);
+  --surface: var(--jelly-surface);
+  --surface-subtle: var(--jelly-surface-2);
+  --surface-hover: var(--jelly-hover);
+
+  --scrim: rgba(244, 240, 232, 0.86);
+  --scrim-modal: rgba(17, 17, 17, 0.45);
+
+  --border: var(--jelly-ink);
+  --border-subtle: var(--jelly-line-soft);
+  --grid-line: rgba(17, 17, 17, 0.055);
+
+  --text-primary: var(--jelly-ink);
+  --text-secondary: var(--jelly-ink-2);
+  --text-muted: var(--jelly-ink-3);
+
+  --primary: #3554f5;
+  --primary-hover: #2743d9;
+  --on-primary: #ffffff;
+  --primary-soft: rgba(53, 84, 245, 0.12);
+  --primary-border: var(--jelly-ink);
+  --accent: #3554f5;
+  --gradient-from: var(--jelly-yellow);
+  --gradient-to: var(--jelly-cyan);
+  --primary-gradient: linear-gradient(135deg, var(--jelly-yellow), var(--jelly-mint));
+
+  --plate: var(--jelly-surface);
+  --plate-ink: var(--jelly-ink);
+  --whiteboard-canvas-bg: #fffdf8;
+  --whiteboard-ink: #111111;
+
+  --sky: var(--jelly-paper);
+
+  /* Semantic resource accents aligned to Jelly category palette */
+  --youtube: #d4291b;
+  --youtube-soft: color-mix(in srgb, var(--jelly-coral) 26%, var(--jelly-surface));
+  --website: #2f4fe0;
+  --website-soft: color-mix(in srgb, var(--jelly-blue) 20%, var(--jelly-surface));
+  --image: #12804a;
+  --image-soft: color-mix(in srgb, var(--jelly-mint) 30%, var(--jelly-surface));
+  --text-resource: #9a6500;
+  --text-resource-soft: color-mix(in srgb, var(--jelly-yellow) 36%, var(--jelly-surface));
+  --pdf: #b04a00;
+  --pdf-soft: color-mix(in srgb, var(--jelly-orange) 28%, var(--jelly-surface));
+  --container: #00707f;
+  --container-soft: color-mix(in srgb, var(--jelly-cyan) 26%, var(--jelly-surface));
+  --github: #5b3ec4;
+  --github-soft: color-mix(in srgb, var(--jelly-lavender) 30%, var(--jelly-surface));
+}
+
+:root[data-design-system="jelly"].dark,
+:root[data-design-system="jelly"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --jelly-paper: #101010;
+  --jelly-paper-2: #151515;
+  --jelly-surface: #181818;
+  --jelly-surface-2: #232323;
+  --jelly-field: #0c0c0c;
+  --jelly-ink: #f5f2ea;
+  --jelly-ink-rgb: 245 242 234;
+  --jelly-ink-2: #d4cfc4;
+  --jelly-ink-3: #a9a397;
+  --jelly-ink-4: #6c675e;
+  --jelly-line-soft: rgba(245, 242, 234, 0.16);
+  --jelly-line-mid: rgba(245, 242, 234, 0.36);
+  --jelly-hover: rgba(245, 242, 234, 0.07);
+  --jelly-active: rgba(245, 242, 234, 0.12);
+  --jelly-shadow-color: #f5f2ea;
+
+  --jelly-sh-sm: 2px 2px 0 var(--jelly-shadow-color);
+  --jelly-sh: 4px 4px 0 var(--jelly-shadow-color);
+  --jelly-sh-lg: 6px 6px 0 var(--jelly-shadow-color);
+
+  --theme-shadow-surface: var(--jelly-sh-sm);
+  --theme-shadow-elevated: var(--jelly-sh-lg);
+
+  --background: var(--jelly-paper);
+  --surface-well: var(--jelly-paper-2);
+  --surface: var(--jelly-surface);
+  --surface-subtle: var(--jelly-surface-2);
+  --surface-hover: var(--jelly-hover);
+
+  --scrim: rgba(16, 16, 16, 0.86);
+  --scrim-modal: rgba(0, 0, 0, 0.62);
+
+  --border: var(--jelly-ink);
+  --border-subtle: var(--jelly-line-soft);
+  --grid-line: rgba(245, 242, 234, 0.055);
+
+  --text-primary: var(--jelly-ink);
+  --text-secondary: var(--jelly-ink-2);
+  --text-muted: var(--jelly-ink-3);
+
+  --primary: #8ea2ff;
+  --primary-hover: #a7b6ff;
+  --on-primary: #111111;
+  --primary-soft: rgba(142, 162, 255, 0.18);
+  --primary-border: var(--jelly-ink);
+  --accent: #8ea2ff;
+
+  --plate: var(--jelly-surface);
+  --plate-ink: var(--jelly-ink);
+  --whiteboard-canvas-bg: #181818;
+  --whiteboard-ink: #f5f2ea;
+
+  --sky: var(--jelly-paper);
+
+  --youtube: #ff7a6e;
+  --youtube-soft: color-mix(in srgb, var(--jelly-coral) 20%, var(--jelly-surface));
+  --website: #9cb8ff;
+  --website-soft: color-mix(in srgb, var(--jelly-blue) 22%, var(--jelly-surface));
+  --image: #5fd99a;
+  --image-soft: color-mix(in srgb, var(--jelly-mint) 18%, var(--jelly-surface));
+  --text-resource: #ffd84d;
+  --text-resource-soft: color-mix(in srgb, var(--jelly-yellow) 18%, var(--jelly-surface));
+  --pdf: #f0b96d;
+  --pdf-soft: color-mix(in srgb, var(--jelly-orange) 18%, var(--jelly-surface));
+  --container: #7fd1d1;
+  --container-soft: color-mix(in srgb, var(--jelly-cyan) 18%, var(--jelly-surface));
+  --github: #d0c4ff;
+  --github-soft: color-mix(in srgb, var(--jelly-lavender) 20%, var(--jelly-surface));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-design-system="jelly"]:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --jelly-paper: #101010;
+    --jelly-paper-2: #151515;
+    --jelly-surface: #181818;
+    --jelly-surface-2: #232323;
+    --jelly-field: #0c0c0c;
+    --jelly-ink: #f5f2ea;
+    --jelly-ink-rgb: 245 242 234;
+    --jelly-ink-2: #d4cfc4;
+    --jelly-ink-3: #a9a397;
+    --jelly-ink-4: #6c675e;
+    --jelly-line-soft: rgba(245, 242, 234, 0.16);
+    --jelly-line-mid: rgba(245, 242, 234, 0.36);
+    --jelly-hover: rgba(245, 242, 234, 0.07);
+    --jelly-active: rgba(245, 242, 234, 0.12);
+    --jelly-shadow-color: #f5f2ea;
+
+    --jelly-sh-sm: 2px 2px 0 var(--jelly-shadow-color);
+    --jelly-sh: 4px 4px 0 var(--jelly-shadow-color);
+    --jelly-sh-lg: 6px 6px 0 var(--jelly-shadow-color);
+
+    --theme-shadow-surface: var(--jelly-sh-sm);
+    --theme-shadow-elevated: var(--jelly-sh-lg);
+
+    --background: var(--jelly-paper);
+    --surface-well: var(--jelly-paper-2);
+    --surface: var(--jelly-surface);
+    --surface-subtle: var(--jelly-surface-2);
+    --surface-hover: var(--jelly-hover);
+
+    --scrim: rgba(16, 16, 16, 0.86);
+    --scrim-modal: rgba(0, 0, 0, 0.62);
+
+    --border: var(--jelly-ink);
+    --border-subtle: var(--jelly-line-soft);
+    --grid-line: rgba(245, 242, 234, 0.055);
+
+    --text-primary: var(--jelly-ink);
+    --text-secondary: var(--jelly-ink-2);
+    --text-muted: var(--jelly-ink-3);
+
+    --primary: #8ea2ff;
+    --primary-hover: #a7b6ff;
+    --on-primary: #111111;
+    --primary-soft: rgba(142, 162, 255, 0.18);
+    --primary-border: var(--jelly-ink);
+    --accent: #8ea2ff;
+
+    --plate: var(--jelly-surface);
+    --plate-ink: var(--jelly-ink);
+    --whiteboard-canvas-bg: #181818;
+    --whiteboard-ink: #f5f2ea;
+
+    --sky: var(--jelly-paper);
+
+    --youtube: #ff7a6e;
+    --youtube-soft: color-mix(in srgb, var(--jelly-coral) 20%, var(--jelly-surface));
+    --website: #9cb8ff;
+    --website-soft: color-mix(in srgb, var(--jelly-blue) 22%, var(--jelly-surface));
+    --image: #5fd99a;
+    --image-soft: color-mix(in srgb, var(--jelly-mint) 18%, var(--jelly-surface));
+    --text-resource: #ffd84d;
+    --text-resource-soft: color-mix(in srgb, var(--jelly-yellow) 18%, var(--jelly-surface));
+    --pdf: #f0b96d;
+    --pdf-soft: color-mix(in srgb, var(--jelly-orange) 18%, var(--jelly-surface));
+    --container: #7fd1d1;
+    --container-soft: color-mix(in srgb, var(--jelly-cyan) 18%, var(--jelly-surface));
+    --github: #d0c4ff;
+    --github-soft: color-mix(in srgb, var(--jelly-lavender) 20%, var(--jelly-surface));
+  }
+}
+
+/* ============================================================================
+   Jelly Structural & Neo-Brutalist Tactile Overrides
+   ============================================================================ */
+
+:root[data-design-system="jelly"] body {
+  background: var(--background);
+  font-feature-settings: "cv11", "ss01", "ss03";
+  text-rendering: optimizelegibility;
+}
+
+:root[data-design-system="jelly"] ::selection {
+  background: var(--jelly-yellow);
+  color: #111111;
+}
+
+:root[data-design-system="jelly"] .bg-drafting-grid::before {
+  background-size: 24px 24px;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+/* Shell surfaces: flat paper main area & 2px ink-bordered sidebar */
+:root[data-design-system="jelly"] .ds-sidebar,
+:root[data-design-system="jelly"] .ds-sidebar-rail {
+  background: var(--surface-well);
+  border-right-width: var(--theme-border-width);
+  border-right-color: var(--border);
+}
+
+:root[data-design-system="jelly"] .ds-split-dock {
+  border-left-width: var(--theme-border-width);
+  border-left-color: var(--border);
+  background: var(--surface);
+}
+
+@layer components {
+  /* Display typography switches to black uppercase-ready Inter */
+  :root[data-design-system="jelly"] .font-serif {
+    font-family: var(--theme-font-display);
+    font-weight: var(--theme-heading-weight);
+    letter-spacing: var(--theme-heading-tracking);
+  }
+
+  /* Remove Editorial '+' corner crosshairs and elevate plate into neo-brutalist card */
+  :root[data-design-system="jelly"] .reg-plate::before,
+  :root[data-design-system="jelly"] .reg-plate::after {
+    content: none;
+    display: none;
+  }
+
+  :root[data-design-system="jelly"] .reg-plate {
+    border-radius: var(--theme-radius-card);
+    border: var(--theme-border-width) solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--jelly-sh);
+  }
+
+  :root[data-design-system="jelly"] .plate-head {
+    background: var(--surface-subtle);
+    border-bottom: var(--theme-border-width) solid var(--border);
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  :root[data-design-system="jelly"] .titleblock {
+    border: var(--theme-border-width) solid var(--border);
+    border-radius: var(--theme-radius-card);
+    box-shadow: var(--jelly-sh-sm);
+  }
+
+  :root[data-design-system="jelly"] .titleblock-cell + .titleblock-cell {
+    border-left: var(--theme-border-width) solid var(--border);
+  }
+
+  :root[data-design-system="jelly"] .dim-rule::before,
+  :root[data-design-system="jelly"] .dim-rule::after {
+    height: 2px;
+    background: var(--border);
+  }
+
+  /* Tactile neo-brutalist primary (yellow + pinned dark ink) & ghost buttons */
+  :root[data-design-system="jelly"] .btn-editorial {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--theme-radius-control);
+    background: var(--jelly-yellow);
+    border: var(--theme-border-width) solid var(--border);
+    color: #111111;
+    font-family: var(--theme-font-sans);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    box-shadow: var(--jelly-sh-sm);
+    transition:
+      transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 90ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :root[data-design-system="jelly"] .btn-editorial:hover:not(:disabled) {
+    background: var(--jelly-yellow);
+    border-color: var(--border);
+    box-shadow: var(--jelly-sh);
+    transform: translate(-1px, -1px);
+  }
+
+  :root[data-design-system="jelly"] .btn-editorial:active:not(:disabled) {
+    box-shadow: none;
+    transform: translate(2px, 2px);
+  }
+
+  :root[data-design-system="jelly"] .btn-editorial-ghost {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--theme-radius-control);
+    background: var(--surface);
+    border: var(--theme-border-width) solid var(--border);
+    color: var(--text-primary);
+    font-family: var(--theme-font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    box-shadow: var(--jelly-sh-sm);
+    transition:
+      transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 90ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :root[data-design-system="jelly"] .btn-editorial-ghost:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border);
+    box-shadow: var(--jelly-sh);
+    transform: translate(-1px, -1px);
+  }
+
+  :root[data-design-system="jelly"] .btn-editorial-ghost:active:not(:disabled) {
+    box-shadow: none;
+    transform: translate(2px, 2px);
+  }
+}
+
+/* Keycap chips */
+:root[data-design-system="jelly"] kbd {
+  border-radius: var(--theme-radius-badge);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  padding: 2px 5px;
+  box-shadow: 1.5px 1.5px 0 var(--jelly-shadow-color);
+}

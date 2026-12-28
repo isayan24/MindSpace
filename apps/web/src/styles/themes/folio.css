@@ -1,0 +1,489 @@
+/* ============================================================================
+   Folio Design System — Tactile Warm Paper & Monospace
+   Matched 1:1 from designed-to-scale.vercel.app (Light & Dark)
+   ============================================================================ */
+
+:root[data-design-system="folio"] {
+  color-scheme: light;
+
+  /* Structural & Typography Tokens */
+  --theme-font-display: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --theme-font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --theme-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --theme-heading-weight: 800;
+  --theme-heading-tracking: -0.015em;
+
+  --theme-border-width: 1px;
+  --theme-focus-width: 2px;
+
+  --theme-radius-badge: 4px;
+  --theme-radius-control: 8px;
+  --theme-radius-input: 9px;
+  --theme-radius-card: 12px;
+  --theme-radius-modal: 14px;
+  --theme-radius-pill: 999px;
+
+  --theme-space-panel: 1.5rem;
+  --theme-space-card: 1rem;
+
+  /* Native Folio Palette (Light Mode) */
+  --paper: #f4ebe0;
+  --paper-2: #f7efe4;
+  --sheet: #f9f2e8;
+  --card: #f8f0e6;
+  --card-2: #f6eee3;
+  --line: #ddd3c5;
+  --line-soft: #e6ddd0;
+  --line-strong: #c6bbac;
+  --edge: #46413b;
+  --ink: #1d1b18;
+  --ink-2: #34302b;
+  --muted: #6f6961;
+  --muted-2: #8b847a;
+  --drop: #1d1b18;
+  --drop-2: #34302b;
+
+  --green: #cfe3b2;
+  --green-2: #b2d491;
+  --green-3: #7fc278;
+  --green-tile: #e8efd9;
+  --green-tile-line: #c9d6b3;
+  --violet: #e7ddf5;
+  --violet-tile: #ebe3f1;
+  --violet-tile-line: #d5c8e2;
+  --orange: #fcdcbd;
+  --mint: #dff0de;
+  --rust: #d0683a;
+  --rust-2: #d97a4f;
+
+  --folio-control-border: #b6ac9f;
+  --folio-control-border-hover: #8f8478;
+  --folio-kbd-border: #c5bcb0;
+  --folio-top-glow: rgba(255, 255, 255, 0.35);
+  --folio-sheet-glow: rgba(255, 255, 255, 0.8);
+  --folio-active-fill: #eef3e2;
+
+  --pop-shadow: 1.5px 2.5px 0 var(--drop);
+  --folio-btn-highlight: rgba(255, 255, 255, 0.55);
+  --theme-shadow-surface:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 0 rgba(80, 60, 35, 0.06),
+    0 10px 22px -16px rgba(80, 60, 35, 0.35);
+  --theme-shadow-elevated:
+    3px 4px 0 var(--drop),
+    0 30px 60px -28px rgba(60, 40, 20, 0.55);
+  --folio-sheet-shadow:
+    inset 0 1px 0 var(--folio-sheet-glow),
+    0 1px 0 rgba(80, 60, 35, 0.05),
+    0 18px 40px -30px rgba(80, 60, 35, 0.45);
+
+  /* Mapped MindSpace Semantic Tokens */
+  --background: var(--paper);
+  --surface-well: var(--paper-2);
+  --surface: var(--card);
+  --surface-subtle: #fbf7f1;
+  --surface-hover: #f3eadd;
+
+  --scrim: rgba(244, 235, 224, 0.84);
+  --scrim-modal: rgba(58, 44, 28, 0.24);
+
+  --border: var(--line);
+  --border-subtle: var(--line-soft);
+  --grid-line: transparent;
+
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--muted);
+
+  /* Crisp accessible green for text/icons/focus, sage fill on tactile primary CTAs */
+  --primary: #2f8a43;
+  --primary-hover: #2a7a3d;
+  --on-primary: #fbf7f1;
+  --primary-soft: var(--folio-active-fill);
+  --primary-border: var(--ink);
+  --accent: #2f8a43;
+  --gradient-from: #2f8a43;
+  --gradient-to: #7fc278;
+  --primary-gradient: linear-gradient(135deg, var(--green), var(--green-2));
+
+  --plate: var(--sheet);
+  --plate-ink: var(--ink);
+  --whiteboard-canvas-bg: #f9f2e8;
+  --whiteboard-ink: #1d1b18;
+
+  --sky:
+    radial-gradient(120% 80% at 50% 0%, var(--folio-top-glow), transparent 60%),
+    var(--paper);
+
+  /* Semantic resource accents aligned to Folio pastel/ink palette */
+  --youtube: #c0392b;
+  --youtube-soft: #fbebe7;
+  --website: #1f63a0;
+  --website-soft: #d6e5f6;
+  --image: #2a7a3d;
+  --image-soft: #dcefd2;
+  --text-resource: #b8602f;
+  --text-resource-soft: #fcdcbd;
+  --pdf: #8f2a22;
+  --pdf-soft: #f8d5cf;
+  --container: #a5650c;
+  --container-soft: #fbe5bd;
+  --github: #434e61;
+  --github-soft: #ebe3f1;
+}
+
+:root[data-design-system="folio"].dark,
+:root[data-design-system="folio"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #211e1a;
+  --paper-2: #25211c;
+  --sheet: #28241f;
+  --card: #26231e;
+  --card-2: #24201c;
+  --line: #342f28;
+  --line-soft: #29251f;
+  --line-strong: #4f473d;
+  --edge: #c6bfb7;
+  --ink: #efe6d6;
+  --ink-2: #ddd3c2;
+  --muted: #a3998b;
+  --muted-2: #8d7f6c;
+  --drop: #050403;
+  --drop-2: #0b0907;
+
+  --green: #3f4c2b;
+  --green-2: #2e3b22;
+  --green-3: #7fc278;
+  --green-tile: #505c38;
+  --green-tile-line: #3b422e;
+  --violet: #493563;
+  --violet-tile: #4f3e5c;
+  --violet-tile-line: #41354e;
+  --orange: #5a4531;
+  --mint: #3c5c3a;
+  --rust: #d0683a;
+  --rust-2: #d97a4f;
+
+  --folio-control-border: #5f564a;
+  --folio-control-border-hover: #8c7c6b;
+  --folio-kbd-border: #4d463c;
+  --folio-top-glow: rgba(255, 240, 220, 0.02);
+  --folio-sheet-glow: rgba(255, 240, 220, 0.05);
+  --folio-active-fill: #55603a;
+
+  --pop-shadow: 1.5px 2.5px 0 var(--drop);
+  --folio-btn-highlight: rgba(255, 240, 220, 0.03);
+  --theme-shadow-surface:
+    inset 0 1px 0 rgba(255, 240, 220, 0.04),
+    0 1px 0 rgba(0, 0, 0, 0.11),
+    0 10px 22px -16px rgba(0, 0, 0, 0.63);
+  --theme-shadow-elevated:
+    3px 4px 0 var(--drop),
+    0 30px 60px -28px rgba(0, 0, 0, 0.9);
+  --folio-sheet-shadow:
+    inset 0 1px 0 var(--folio-sheet-glow),
+    0 1px 0 rgba(0, 0, 0, 0.09),
+    0 18px 40px -30px rgba(0, 0, 0, 0.81);
+
+  --background: var(--paper);
+  --surface-well: var(--paper-2);
+  --surface: var(--card);
+  --surface-subtle: #2e2923;
+  --surface-hover: #1f1c18;
+
+  --scrim: rgba(33, 30, 26, 0.86);
+  --scrim-modal: rgba(0, 0, 0, 0.43);
+
+  --border: var(--line);
+  --border-subtle: var(--line-soft);
+
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--muted);
+
+  --primary: #7fc278;
+  --primary-hover: #b3e5bf;
+  --on-primary: #1d1b17;
+  --primary-soft: var(--folio-active-fill);
+  --primary-border: var(--ink);
+  --accent: #7fc278;
+  --gradient-from: #3f4c2b;
+  --gradient-to: #7fc278;
+  --primary-gradient: linear-gradient(135deg, var(--green), var(--green-2));
+
+  --plate: var(--sheet);
+  --plate-ink: var(--ink);
+  --whiteboard-canvas-bg: #28241f;
+  --whiteboard-ink: #efe6d6;
+
+  --sky:
+    radial-gradient(120% 80% at 50% 0%, var(--folio-top-glow), transparent 60%),
+    var(--paper);
+
+  --youtube: #ebb2ad;
+  --youtube-soft: #51312b;
+  --website: #8fc1ec;
+  --website-soft: #344961;
+  --image: #b3e5bf;
+  --image-soft: #415c33;
+  --text-resource: #e8834d;
+  --text-resource-soft: #5a4531;
+  --pdf: #ebb2ad;
+  --pdf-soft: #5f3a33;
+  --container: #ebd1ad;
+  --container-soft: #5a4b30;
+  --github: #c3cad5;
+  --github-soft: #41354e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-design-system="folio"]:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --paper: #211e1a;
+    --paper-2: #25211c;
+    --sheet: #28241f;
+    --card: #26231e;
+    --card-2: #24201c;
+    --line: #342f28;
+    --line-soft: #29251f;
+    --line-strong: #4f473d;
+    --edge: #c6bfb7;
+    --ink: #efe6d6;
+    --ink-2: #ddd3c2;
+    --muted: #a3998b;
+    --muted-2: #8d7f6c;
+    --drop: #050403;
+    --drop-2: #0b0907;
+
+    --green: #3f4c2b;
+    --green-2: #2e3b22;
+    --green-3: #7fc278;
+    --green-tile: #505c38;
+    --green-tile-line: #3b422e;
+    --violet: #493563;
+    --violet-tile: #4f3e5c;
+    --violet-tile-line: #41354e;
+    --orange: #5a4531;
+    --mint: #3c5c3a;
+    --rust: #d0683a;
+    --rust-2: #d97a4f;
+
+    --folio-control-border: #5f564a;
+    --folio-control-border-hover: #8c7c6b;
+    --folio-kbd-border: #4d463c;
+    --folio-top-glow: rgba(255, 240, 220, 0.02);
+    --folio-sheet-glow: rgba(255, 240, 220, 0.05);
+    --folio-active-fill: #55603a;
+
+    --pop-shadow: 1.5px 2.5px 0 var(--drop);
+    --folio-btn-highlight: rgba(255, 240, 220, 0.03);
+    --theme-shadow-surface:
+      inset 0 1px 0 rgba(255, 240, 220, 0.04),
+      0 1px 0 rgba(0, 0, 0, 0.11),
+      0 10px 22px -16px rgba(0, 0, 0, 0.63);
+    --theme-shadow-elevated:
+      3px 4px 0 var(--drop),
+      0 30px 60px -28px rgba(0, 0, 0, 0.9);
+    --folio-sheet-shadow:
+      inset 0 1px 0 var(--folio-sheet-glow),
+      0 1px 0 rgba(0, 0, 0, 0.09),
+      0 18px 40px -30px rgba(0, 0, 0, 0.81);
+
+    --background: var(--paper);
+    --surface-well: var(--paper-2);
+    --surface: var(--card);
+    --surface-subtle: #2e2923;
+    --surface-hover: #1f1c18;
+
+    --scrim: rgba(33, 30, 26, 0.86);
+    --scrim-modal: rgba(0, 0, 0, 0.43);
+
+    --border: var(--line);
+    --border-subtle: var(--line-soft);
+
+    --text-primary: var(--ink);
+    --text-secondary: var(--ink-2);
+    --text-muted: var(--muted);
+
+    --primary: #7fc278;
+    --primary-hover: #b3e5bf;
+    --on-primary: #1d1b17;
+    --primary-soft: var(--folio-active-fill);
+    --primary-border: var(--ink);
+    --accent: #7fc278;
+    --gradient-from: #3f4c2b;
+    --gradient-to: #7fc278;
+    --primary-gradient: linear-gradient(135deg, var(--green), var(--green-2));
+
+    --plate: var(--sheet);
+    --plate-ink: var(--ink);
+    --whiteboard-canvas-bg: #28241f;
+    --whiteboard-ink: #efe6d6;
+
+    --sky:
+      radial-gradient(120% 80% at 50% 0%, var(--folio-top-glow), transparent 60%),
+      var(--paper);
+
+    --youtube: #ebb2ad;
+    --youtube-soft: #51312b;
+    --website: #8fc1ec;
+    --website-soft: #344961;
+    --image: #b3e5bf;
+    --image-soft: #415c33;
+    --text-resource: #e8834d;
+    --text-resource-soft: #5a4531;
+    --pdf: #ebb2ad;
+    --pdf-soft: #5f3a33;
+    --container: #ebd1ad;
+    --container-soft: #5a4b30;
+    --github: #c3cad5;
+    --github-soft: #41354e;
+  }
+}
+
+/* ============================================================================
+   Folio Structural & Tactile Overrides
+   ============================================================================ */
+
+:root[data-design-system="folio"] body {
+  background: var(--sky);
+  font-feature-settings: "calt" 0, "liga" 0;
+}
+
+:root[data-design-system="folio"][data-grain="true"] body::after {
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-design-system="folio"].dark[data-grain="true"] body::after,
+:root[data-design-system="folio"][data-theme="dark"][data-grain="true"] body::after {
+  opacity: 0.035;
+  mix-blend-mode: soft-light;
+}
+
+:root[data-design-system="folio"] .bg-drafting-grid::before {
+  background-image: none;
+}
+
+/* Elevated sheet & unified outer paper ring (unlayered so it beats utility bg/border defaults) */
+:root[data-design-system="folio"] .ds-sheet {
+  background: linear-gradient(var(--folio-top-glow), transparent 220px), var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--theme-radius-modal);
+  box-shadow: var(--folio-sheet-shadow);
+}
+
+@media (min-width: 768px) {
+  :root[data-design-system="folio"] .ds-sheet {
+    margin: 12px 14px 14px 2px;
+  }
+
+  :root[data-design-system="folio"] .ds-sheet.ds-split-dock {
+    margin: 12px 14px 14px 0;
+  }
+
+  :root[data-design-system="folio"] .ds-sidebar {
+    background: var(--paper);
+    border-right-color: transparent;
+  }
+
+  :root[data-design-system="folio"] .ds-sidebar-rail {
+    background: var(--paper);
+    border-right-color: var(--line-soft);
+  }
+}
+
+@layer components {
+  /* Display typography switches from Editorial serif to bold JetBrains Mono */
+  :root[data-design-system="folio"] .font-serif {
+    font-family: var(--theme-font-display);
+    font-weight: var(--theme-heading-weight);
+    letter-spacing: var(--theme-heading-tracking);
+  }
+
+  /* Remove Editorial '+' corner crosshairs and elevate plate into tactile card */
+  :root[data-design-system="folio"] .reg-plate::before,
+  :root[data-design-system="folio"] .reg-plate::after {
+    content: none;
+    display: none;
+  }
+
+  :root[data-design-system="folio"] .reg-plate {
+    border-radius: var(--theme-radius-card);
+    border: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: var(--theme-shadow-surface);
+  }
+
+  :root[data-design-system="folio"] .plate-head {
+    background: var(--card-2);
+    border-bottom: 1px solid var(--line);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  /* Tactile pop primary & ghost action buttons */
+  :root[data-design-system="folio"] .btn-editorial {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--theme-radius-control);
+    background: var(--green);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
+    box-shadow: inset 0 1px 0 var(--folio-btn-highlight), var(--pop-shadow);
+  }
+
+  :root[data-design-system="folio"] .btn-editorial:hover:not(:disabled) {
+    background: var(--green);
+    border-color: var(--ink);
+    filter: brightness(1.03);
+    transform: none;
+  }
+
+  :root[data-design-system="folio"] .btn-editorial:active:not(:disabled) {
+    box-shadow: none;
+    transform: translate(1px, 1.5px);
+  }
+
+  :root[data-design-system="folio"] .btn-editorial-ghost {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: var(--theme-radius-control);
+    background: var(--surface-subtle);
+    border: 1.3px solid var(--ink-2);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
+    box-shadow: 0 1.5px 0 var(--drop-2);
+  }
+
+  :root[data-design-system="folio"] .btn-editorial-ghost:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--ink);
+  }
+
+  :root[data-design-system="folio"] .btn-editorial-ghost:active:not(:disabled) {
+    box-shadow: none;
+    transform: translate(1px, 1.5px);
+  }
+}
+
+/* Keycap chips */
+:root[data-design-system="folio"] kbd {
+  border-radius: 5px;
+  border: 1px solid var(--folio-kbd-border);
+  border-bottom-width: 2px;
+  background: var(--paper-2);
+  color: var(--muted);
+  font-weight: 700;
+  padding: 2px 5px;
+}
