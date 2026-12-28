@@ -47,6 +47,21 @@ export function useOverviewSummary() {
   });
 }
 
+export interface LandingVisitsPoint {
+  day: string;
+  count: number;
+}
+
+export interface LandingVisitsStats {
+  total: number;
+  last7Days: number;
+  last30Days: number;
+  pendingBuffer: number;
+  lastFlushedAt: string | null;
+  range: '7d' | '30d' | '90d';
+  points: LandingVisitsPoint[];
+}
+
 export function useOverviewTrends(range: '7d' | '30d' | '90d') {
   return useQuery({
     queryKey: adminKeys.overview.trends(range),
@@ -54,5 +69,17 @@ export function useOverviewTrends(range: '7d' | '30d' | '90d') {
       adminApi
         .get('overview/trends', { searchParams: { range }, signal })
         .json<{ data: { range: string; points: OverviewTrendPoint[] } }>(),
+  });
+}
+
+export function useLandingVisits(range: '7d' | '30d' | '90d') {
+  return useQuery({
+    queryKey: adminKeys.overview.visits(range),
+    queryFn: ({ signal }) =>
+      adminApi
+        .get('overview/visits', { searchParams: { range }, signal })
+        .json<{ data: LandingVisitsStats }>(),
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
   });
 }

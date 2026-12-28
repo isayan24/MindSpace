@@ -5,6 +5,7 @@ import { Card } from '#/components/ui';
 import { formatBytes } from '#/lib/format';
 import { useOverviewSummary, useOverviewTrends } from './useOverview';
 import { ResourceBreakdownCard } from './components/ResourceBreakdownCard';
+import { LandingVisitsCard } from './components/LandingVisitsCard';
 
 const OverviewTrendChart = lazy(() => import('./components/OverviewTrendChart'));
 
@@ -136,6 +137,8 @@ export function OverviewDashboard() {
           )}
         </div>
       </Card>
+
+      <LandingVisitsCard />
 
       {summary && <ResourceBreakdownCard resourcesByType={summary.content.resourcesByType} />}
     </div>

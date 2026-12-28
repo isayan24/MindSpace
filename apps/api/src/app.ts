@@ -13,6 +13,7 @@ import { batchRoutes } from './modules/batch/index.js';
 import { syncRoutes } from './modules/sync/index.js';
 import { mediaRoutes } from './modules/media/index.js';
 import { userRoutes } from './modules/users/index.js';
+import { publicVisitsRoutes } from './modules/visits/index.js';
 import { adminAuthRoutes, adminRoutes } from './modules/admin/index.js';
 import { env } from './config/env.js';
 import { AppError } from './core/errors/index.js';
@@ -168,6 +169,7 @@ export async function buildApp(opts: FastifyServerOptions = {}): Promise<Fastify
   await app.register(syncRoutes, { prefix: '/api/v1/sync' });
   await app.register(mediaRoutes, { prefix: '/api/v1/media' });
   await app.register(userRoutes, { prefix: '/api/v1/users' });
+  await app.register(publicVisitsRoutes, { prefix: '/api/v1/public' });
   await app.register(adminRoutes, { prefix: '/api/v1/admin' });
 
   return app;

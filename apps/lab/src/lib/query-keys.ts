@@ -9,6 +9,7 @@ export const adminKeys = {
     all: () => [...adminKeys.all, 'overview'] as const,
     summary: () => [...adminKeys.overview.all(), 'summary'] as const,
     trends: (range: '7d' | '30d' | '90d') => [...adminKeys.overview.all(), 'trends', range] as const,
+    visits: (range: '7d' | '30d' | '90d') => [...adminKeys.overview.all(), 'visits', range] as const,
   },
   users: {
     all: () => [...adminKeys.all, 'users'] as const,

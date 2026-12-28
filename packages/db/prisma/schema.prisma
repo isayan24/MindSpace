@@ -360,3 +360,11 @@ model SystemSetting {
 
   @@map("system_settings")
 }
+
+model SiteVisitDaily {
+  day       DateTime @id @db.Date
+  count     BigInt   @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@map("site_visit_daily")
+}

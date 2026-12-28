@@ -13,15 +13,21 @@ if (!('toJSON' in BigInt.prototype)) {
 import { buildApp } from './app.js';
 import { env } from './config/env.js';
 import { closeRedisClient } from './core/redis/client.js';
+import { flushPendingVisits, startVisitsFlusher, stopVisitsFlusher } from './modules/visits/index.js';
 
 async function start() {
   const app = await buildApp();
+  startVisitsFlusher(app.log);
 
   const signals = ['SIGINT', 'SIGTERM'];
   for (const signal of signals) {
     process.on(signal, async () => {
       app.log.info(`Received ${signal}, gracefully shutting down...`);
       try {
+        stopVisitsFlusher();
+        await flushPendingVisits().catch((err) => {
+          app.log.error(err, 'Failed to flush pending visits during shutdown');
+        });
         await app.close();
         await closeRedisClient();
         process.exit(0);
