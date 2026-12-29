@@ -10,7 +10,37 @@ permissions:
   contents: write
 
 jobs:
+  resolve-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/desktop/package.json
+          sparse-checkout-cone-mode: false
+
+      - name: Resolve and validate release version
+        id: version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            RAW="${GITHUB_REF_NAME#v}"
+            if ! [[ "${RAW}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::Invalid semver tag '${GITHUB_REF_NAME}'. Expected format like v0.1.3 or v0.1.3-beta.1"
+              exit 1
+            fi
+            VERSION="${RAW}"
+            echo "Resolved version from git tag ${GITHUB_REF_NAME}: ${VERSION}"
+          else
+            VERSION="$(node -p "require('./apps/desktop/package.json').version")"
+            echo "Non-tag run (${GITHUB_REF}); falling back to apps/desktop/package.json version: ${VERSION}"
+          fi
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+
   build-windows:
+    needs: resolve-version
     runs-on: windows-latest
     steps:
       - name: Check out repository
@@ -41,7 +71,9 @@ jobs:
 
       - name: Package Windows NSIS installer
         working-directory: apps/desktop
-        run: pnpm exec electron-builder --win nsis --publish never
+        env:
+          APP_VERSION: ${{ needs.resolve-version.outputs.version }}
+        run: pnpm exec electron-builder --win nsis --publish never "-c.extraMetadata.version=${env:APP_VERSION}"
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
@@ -53,6 +85,7 @@ jobs:
           if-no-files-found: error
 
   build-linux:
+    needs: resolve-version
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -86,7 +119,9 @@ jobs:
 
       - name: Package Linux AppImage and pacman
         working-directory: apps/desktop
-        run: pnpm exec electron-builder --linux AppImage pacman --publish never
+        env:
+          APP_VERSION: ${{ needs.resolve-version.outputs.version }}
+        run: pnpm exec electron-builder --linux AppImage pacman --publish never "-c.extraMetadata.version=${APP_VERSION}"
 
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
