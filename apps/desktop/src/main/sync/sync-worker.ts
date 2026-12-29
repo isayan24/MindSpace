@@ -111,7 +111,7 @@ export class SyncWorker {
     try {
       this.apiHostname = new URL(this.apiUrl).hostname;
     } catch {
-      this.apiHostname = 'mind-api.syan.space';
+      this.apiHostname = 'apimain.usemind.space';
     }
     this.getCookieHeader = options.getCookieHeader;
     this.onStateChange = options.onStateChange;

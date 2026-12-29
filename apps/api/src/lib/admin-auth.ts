@@ -27,19 +27,29 @@ const adminAuthRateLimiter = createBoundedRateLimiter({
   maxMemoryEntries: 10_000,
 });
 
-function shouldEnableAdminCrossSubdomainCookie(): boolean {
+const SHARED_COOKIE_APEX_DOMAINS = ['usemind.space'] as const;
+
+function resolveAdminCrossSubdomainCookieDomain(): string | undefined {
   const adminOrigins = parseOriginList(env.ADMIN_ORIGIN);
-  if (adminOrigins.length === 0) return false;
+  if (adminOrigins.length === 0) return undefined;
   try {
     const apiHost = new URL(env.BETTER_AUTH_URL).hostname.toLowerCase();
-    return adminOrigins.every((origin) => {
-      const adminHost = new URL(origin).hostname.toLowerCase();
-      return adminHost !== apiHost && adminHost.endsWith('.syan.space') && apiHost.endsWith('.syan.space');
-    });
+    for (const apex of SHARED_COOKIE_APEX_DOMAINS) {
+      const suffix = `.${apex}`;
+      if (!apiHost.endsWith(suffix)) continue;
+      const allMatch = adminOrigins.every((origin) => {
+        const adminHost = new URL(origin).hostname.toLowerCase();
+        return adminHost !== apiHost && adminHost.endsWith(suffix);
+      });
+      if (allMatch) return suffix;
+    }
+    return undefined;
   } catch {
-    return false;
+    return undefined;
   }
 }
+
+const adminCrossSubdomainCookieDomain = resolveAdminCrossSubdomainCookieDomain();
 
 const rawAdminAuth = betterAuth({
   appName: 'MindSpace Admin',
@@ -88,8 +98,8 @@ const rawAdminAuth = betterAuth({
       ipAddressHeaders: [ADMIN_CLIENT_IP_HEADER],
     },
     crossSubDomainCookies: {
-      enabled: shouldEnableAdminCrossSubdomainCookie(),
-      domain: '.syan.space',
+      enabled: Boolean(adminCrossSubdomainCookieDomain),
+      ...(adminCrossSubdomainCookieDomain ? { domain: adminCrossSubdomainCookieDomain } : {}),
     },
     defaultCookieAttributes: {
       sameSite: 'lax',

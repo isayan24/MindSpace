@@ -67,7 +67,7 @@ const browserManager = new DesktopBrowserManager(() => mainWindow, dbManager, me
 let syncWorker: SyncWorker | null = null;
 
 const DEFAULT_APP_URL = 'https://app.usemind.space';
-const DEFAULT_API_URL = 'https://mind-api.syan.space';
+const DEFAULT_API_URL = 'https://apimain.usemind.space';
 
 const TARGET_APP_URL =
   process.env.MINDSPACE_APP_URL ||

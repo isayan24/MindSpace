@@ -3,14 +3,23 @@ import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { prisma } from '@mindspace/db';
 import { env } from '../config/env.js';
 
-function isSyanSpaceHost(rawUrl: string): boolean {
+const SHARED_COOKIE_APEX_DOMAINS = ['usemind.space'] as const;
+
+function resolveCrossSubdomainCookieDomain(rawUrl: string): string | undefined {
   try {
     const host = new URL(rawUrl).hostname.toLowerCase();
-    return host === 'syan.space' || host.endsWith('.syan.space');
+    for (const apex of SHARED_COOKIE_APEX_DOMAINS) {
+      if (host === apex || host.endsWith(`.${apex}`)) {
+        return `.${apex}`;
+      }
+    }
+    return undefined;
   } catch {
-    return false;
+    return undefined;
   }
 }
+
+const crossSubdomainCookieDomain = resolveCrossSubdomainCookieDomain(env.BETTER_AUTH_URL);
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -27,8 +36,8 @@ export const auth = betterAuth({
   advanced: {
     cookiePrefix: 'mindspace',
     crossSubDomainCookies: {
-      enabled: isSyanSpaceHost(env.BETTER_AUTH_URL),
-      domain: '.syan.space',
+      enabled: Boolean(crossSubdomainCookieDomain),
+      ...(crossSubdomainCookieDomain ? { domain: crossSubdomainCookieDomain } : {}),
     },
     defaultCookieAttributes: {
       sameSite: 'lax',
