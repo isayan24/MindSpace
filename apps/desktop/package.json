@@ -92,9 +92,18 @@
     "win": {
       "target": [
         "nsis",
-        "portable"
+        "portable",
+        "appx"
       ],
       "icon": "build/icon.png"
+    },
+    "appx": {
+      "identityName": "MindSpaceLabs.MindSpaceDesktop",
+      "publisher": "CN=A6D5A295-E170-4D9C-A67B-F0418779F42B",
+      "publisherDisplayName": "MindSpace Labs",
+      "applicationId": "MindSpace",
+      "displayName": "MindSpace Desktop",
+      "backgroundColor": "#0b0b0b"
     }
   }
 }

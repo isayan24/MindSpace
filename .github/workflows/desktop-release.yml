@@ -69,11 +69,11 @@ jobs:
         working-directory: apps/desktop
         run: pnpm run rebuild
 
-      - name: Package Windows NSIS installer
+      - name: Package Windows NSIS installer and Microsoft Store AppX
         working-directory: apps/desktop
         env:
           APP_VERSION: ${{ needs.resolve-version.outputs.version }}
-        run: pnpm exec electron-builder --win nsis --publish never "-c.extraMetadata.version=${env:APP_VERSION}"
+        run: pnpm exec electron-builder --win nsis appx --publish never "-c.extraMetadata.version=${env:APP_VERSION}"
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
@@ -82,6 +82,14 @@ jobs:
           path: |
             apps/desktop/release/*.exe
             apps/desktop/release/*.exe.blockmap
+          if-no-files-found: error
+
+      - name: Upload Microsoft Store AppX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: microsoft-store-appx
+          path: |
+            apps/desktop/release/*.appx
           if-no-files-found: error
 
   build-linux:
