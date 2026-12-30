@@ -232,6 +232,20 @@ function loadOfflinePage(window: BrowserWindow) {
   }
 }
 
+function configureApplicationMenu() {
+  if (process.platform === 'darwin') {
+    Menu.setApplicationMenu(
+      Menu.buildFromTemplate([
+        { role: 'appMenu' },
+        { role: 'editMenu' },
+        { role: 'windowMenu' },
+      ])
+    );
+    return;
+  }
+  Menu.setApplicationMenu(null);
+}
+
 async function createMainWindow(): Promise<BrowserWindow> {
   const preloadPath = path.join(__dirname, 'preload.cjs');
   const icons = {
@@ -239,7 +253,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
     light: path.join(__dirname, 'icon-light.png'),
   };
   const iconPath = icons[windowTheme];
-  Menu.setApplicationMenu(null);
+  configureApplicationMenu();
   const window = new BrowserWindow({
     title: 'MindSpace',
     width: 1280,
@@ -773,7 +787,7 @@ app.whenReady().then(async () => {
   syncWorker.start();
 
   browserManager.configureSession();
-  Menu.setApplicationMenu(null);
+  configureApplicationMenu();
   setupIpcHandlers();
   mainWindow = await createMainWindow();
 

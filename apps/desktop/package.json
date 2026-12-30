@@ -12,6 +12,7 @@
     "dev": "tsup && electron . --ozone-platform-hint=auto",
     "start": "electron . --ozone-platform-hint=auto",
     "package:linux": "pnpm build && pnpm run rebuild && electron-builder --linux AppImage pacman",
+    "package:mac": "pnpm build && pnpm run rebuild && electron-builder --mac dmg zip",
     "package:win": "node scripts/package-win.mjs",
     "check-types": "tsc --noEmit",
     "lint": "echo 'No lint specified for desktop'",
@@ -88,6 +89,16 @@
         "nss",
         "alsa-lib"
       ]
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "darkModeSupport": true
     },
     "win": {
       "target": [
